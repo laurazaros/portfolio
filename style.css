@@ -20,10 +20,10 @@ nav [aria-current]{font-weight:700}
 .scrolled .logo a{color:var(--ink)}
 .burger,.close{display:none}
 
-.hero,.hero-space{height:100vh;height:100svh;max-height:2000px}
+.hero,.hero-space{--top:40px;height:min(100vh,56.25vw + var(--top));height:min(100svh,56.25vw + var(--top))}
 .hero{position:fixed;inset:0 0 auto}
-.hero img{width:100%;height:100%;object-fit:contain}
-.tall,.bio{display:none}
+.hero img{width:100%;height:100%;object-fit:contain;object-position:bottom}
+.bio{display:none}
 .wrap{position:relative;background:#fff}
 .inner{max-width:1200px;margin:0 auto}
 .with-head{padding-top:85px}
@@ -105,6 +105,8 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
 .box .next{right:10px;top:calc(50% - 30px)}
 
 @media(max-width:932px){
+ .hero,.hero-space{--top:64px}
+ .hero{padding-top:50px}
  .head{padding:26px 5% 0}
  .logo{font-size:33px;line-height:32px;margin-right:auto}
  .burger{display:block;padding:14px;margin:-26px -14px -14px}
@@ -145,11 +147,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
  .portrait{padding-bottom:13px}
  .social{gap:14px;padding:26px 0 13px}
  .social a{width:44px;height:44px}
- .hero .wide,.portrait{display:none}
- .hero .tall{display:flex;flex-direction:column;justify-content:space-between;align-items:center;height:100%;padding-top:100px}
- .hero .tall img{height:auto}
- .hero .tall img:first-child{width:88%;max-width:430px;flex:none}
- .hero .tall img:last-child{width:100%;min-height:0;flex:0 1 auto;object-fit:contain;object-position:bottom}
+ .portrait{display:none}
  .bio{display:block;padding:24px 6% 0}
  .bio img{height:auto;margin:0 auto}
  .bio img:first-child{width:210px;transform:rotate(-2deg)}
