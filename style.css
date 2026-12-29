@@ -57,6 +57,8 @@ nav [aria-current]{font-weight:700}
 .social a{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:rgba(45,72,72,.15)}
 .social a:hover{background:rgba(45,72,72,.3)}
 .social svg{width:28px;height:28px;fill:var(--green)}
+.contact .social a{width:60px;height:60px}
+.contact .social svg{width:48px;height:48px}
 
 form{max-width:500px;margin:1px auto 40px}
 label{display:block;font-size:15px;line-height:15px;font-weight:700;color:#333;margin-bottom:10px}
@@ -67,9 +69,6 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
 .send{height:40px;padding:0 25px;border-radius:5px;background:var(--mint);color:#fff;font-size:15px;font-weight:700}
 .send:hover{background:var(--deep)}
 .send:disabled{opacity:.6;cursor:default}
-.write{padding:0 5% 40px;text-align:center}
-.write .send{display:inline-block;line-height:40px}
-.write p{padding-top:20px;font-size:18px;line-height:1.4;color:#333;overflow-wrap:anywhere;user-select:all}
 .trap{position:absolute;left:-9999px}
 .note{max-width:500px;margin:0 auto 40px;font-size:18px;line-height:1.4;text-align:center;color:#333}
 .note a{text-decoration:underline}
@@ -109,7 +108,6 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
  label{font-size:13px;margin-bottom:8px}
  input,textarea{font-size:16px;margin-bottom:18px}
  .send{font-size:14px;height:38px}
- .write .send{line-height:38px}
  .note{padding:0 5%}
  .foot{padding:28px 5%;font-size:14px}
  .top{display:none}
@@ -129,7 +127,6 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
  input{height:35px}
  input,textarea{margin-bottom:16px}
  .send{height:35px}
- .write .send{line-height:35px}
  .foot{padding:25px 5%}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

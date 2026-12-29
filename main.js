@@ -50,12 +50,6 @@
     x0 = null;
   });
 
-  // Email links. The address lives only in email.js; without it the links keep their normal target.
-  if (window.EMAIL) {
-    document.querySelectorAll('[data-mail]').forEach(a => a.href = 'mailto:' + window.EMAIL);
-    document.querySelectorAll('[data-mail-text]').forEach(p => p.textContent = window.EMAIL);
-  }
-
   // Contact form (form action, otherwise Netlify Forms). "Thank you!" appears only once the server accepted the message.
   const form = $('form');
   if (form) form.onsubmit = async e => {
