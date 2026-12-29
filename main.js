@@ -50,6 +50,26 @@
     x0 = null;
   });
 
+  // Drawings and notes: play once when visible, then drop the overlay so only the original picture remains
+  const calm = !document.documentElement.classList.contains('anim');
+  const ready = i => !i || i.complete ? Promise.resolve() : new Promise(r => { i.onload = i.onerror = r; setTimeout(r, 4000); });
+  const play = async el => {
+    const s = $('.ink', el), pic = $('img', el);
+    pic.loading = 'eager';
+    await ready(pic);
+    el.classList.add('go');
+    setTimeout(() => el.classList.add('done'), 900);
+    if (s) setTimeout(() => s.remove(), s.dataset.end * 1000);
+  };
+  if (!calm) {
+    const hero = $('.hero');
+    if (hero) play(hero);
+    const see = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { see.unobserve(e.target); play(e.target); }
+    }), { threshold: .3 });
+    document.querySelectorAll('.paper').forEach(p => see.observe(p));
+  }
+
   // Contact form (form action, otherwise Netlify Forms). "Thank you!" appears only once the server accepted the message.
   const form = $('form');
   if (form) form.onsubmit = async e => {

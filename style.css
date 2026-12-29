@@ -44,7 +44,7 @@ nav [aria-current]{font-weight:700}
 .contact .title{padding-top:50px}
 .contact .title h1{color:var(--deep)}
 
-.grid{padding-bottom:40px;overflow:hidden}
+.grid{padding-bottom:40px;overflow:hidden;overflow:clip visible}
 .grohe-ish-2025 .grid{--gap:10px;padding-bottom:43px}
 .row{display:flex;gap:var(--gap);margin-bottom:var(--gap)}
 .row button{display:block;min-width:0;cursor:zoom-in}
@@ -106,7 +106,7 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
 
 @media(max-width:932px){
  .hero,.hero-space{--top:64px}
- .hero{padding-top:50px}
+ .hero{--pad:50px;padding-top:50px}
  .head{padding:26px 5% 0}
  .logo{font-size:33px;line-height:32px;margin-right:auto}
  .burger{display:block;padding:14px;margin:-26px -14px -14px}
@@ -164,3 +164,19 @@ input:focus,textarea:focus{outline:0;border-color:var(--green)}
 .smile{mix-blend-mode:multiply}
 .chat h1 path{stroke-width:2}
 @media(max-width:932px){.chat h1 path{stroke-width:3.4}}
+
+/* Animationen */
+.ink{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.anim .ink{display:block}
+.hero .ink{top:auto;bottom:0;height:calc(100% - var(--pad,0px))}
+.ink path{fill:none;stroke:#000;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.go .ink path{animation:draw var(--t) var(--at) ease-in-out both}
+.ray{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0)}
+.go .ray{animation:pop .45s var(--at) cubic-bezier(.3,1.9,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:none}}
+.paper{position:relative;z-index:1;transform:rotate(var(--r)) scale(.965);box-shadow:0 5px 18px rgba(30,50,48,.2)}
+.anim .paper:not(.go){opacity:0}
+.anim .paper.go:not(.done){animation:drop .8s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-50px) rotate(calc(var(--r)*-5)) scale(1.12)}45%{opacity:1}to{opacity:1;transform:rotate(var(--r)) scale(.965)}}
+@media(hover:hover){.anim .paper.done:hover{animation:wiggle .6s ease-in-out}}
+@keyframes wiggle{20%{transform:rotate(calc(var(--r) + 1.4deg)) scale(.975)}45%{transform:rotate(calc(var(--r) - 1.2deg)) scale(.975)}70%{transform:rotate(calc(var(--r) + .6deg)) scale(.97)}}
